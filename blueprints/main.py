@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, jsonify, session, redirect, url_for
+from flask import Blueprint, render_template, request, jsonify, session, redirect, url_for, send_from_directory, current_app, make_response
 from repositories import doctor_repo
 
 main_bp = Blueprint('main', __name__)
@@ -153,3 +153,25 @@ def api_health():
         except Exception as e:
             info["mongodb_ping"] = f"error: {str(e)}"
     return jsonify(info)
+
+
+@main_bp.route('/manifest.webmanifest')
+def pwa_manifest():
+    resp = make_response(send_from_directory(current_app.static_folder, 'manifest.webmanifest'))
+    resp.headers['Content-Type'] = 'application/manifest+json'
+    resp.headers['Cache-Control'] = 'public, max-age=3600'
+    return resp
+
+
+@main_bp.route('/sw.js')
+def pwa_service_worker():
+    resp = make_response(send_from_directory(current_app.static_folder, 'sw.js'))
+    resp.headers['Content-Type'] = 'application/javascript'
+    resp.headers['Service-Worker-Allowed'] = '/'
+    resp.headers['Cache-Control'] = 'no-cache, no-store, must-revalidate'
+    return resp
+
+
+@main_bp.route('/offline')
+def pwa_offline():
+    return render_template('offline.html')

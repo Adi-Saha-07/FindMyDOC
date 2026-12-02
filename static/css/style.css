@@ -7162,3 +7162,9 @@ select.form-control {
   border-color: rgba(255, 255, 255, 0.12);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
 }
+
+
+/* Ensure hidden Install App buttons stay hidden until beforeinstallprompt */
+.pwa-install-trigger[hidden] {
+  display: none !important;
+}

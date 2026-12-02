@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileBottomNav();
   initFeaturedCoverflow();
   initNavDropdowns();
+  initPWA();
 });
 
 /* ==========================================================================
@@ -39,6 +40,10 @@ function initTheme() {
 
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
+  const metaTheme = document.getElementById('metaThemeColor');
+  if (metaTheme) {
+    metaTheme.setAttribute('content', theme === 'dark' ? '#070709' : '#dc2626');
+  }
   const toggleBtn = document.getElementById('themeToggleBtn');
   if (toggleBtn) {
     if (theme === 'dark') {
@@ -829,6 +834,63 @@ function initMobileBottomNav() {
       }
       e.preventDefault();
       selectAndNavigate(item);
+    });
+  });
+}
+
+
+/* ==========================================================================
+   PWA SERVICE WORKER & INSTALL APP PROMPT
+   ========================================================================== */
+function initPWA() {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {
+      /* Ignore SW registration errors on unsupported contexts */
+    });
+  }
+
+  let deferredPrompt = null;
+  const installTriggers = () => Array.from(document.querySelectorAll('.pwa-install-trigger'));
+
+  function showInstallButtons() {
+    if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
+      return;
+    }
+    installTriggers().forEach((btn) => {
+      btn.hidden = false;
+    });
+  }
+
+  function hideInstallButtons() {
+    installTriggers().forEach((btn) => {
+      btn.hidden = true;
+    });
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    showInstallButtons();
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    hideInstallButtons();
+  });
+
+  installTriggers().forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      try {
+        const choice = await deferredPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          hideInstallButtons();
+        }
+      } catch {
+        /* ignore prompt error */
+      }
+      deferredPrompt = null;
     });
   });
 }

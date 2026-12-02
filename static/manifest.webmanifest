@@ -1,0 +1,50 @@
+{
+  "id": "/",
+  "name": "FindMyDOC - Doctor Appointments",
+  "short_name": "FindMyDOC",
+  "description": "Find local hospital doctors and private physicians in your city and book confirmed appointments with FindMyDOC.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#070709",
+  "theme_color": "#dc2626",
+  "categories": ["medical", "health"],
+  "icons": [
+    {
+      "src": "/static/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Find Doctors",
+      "short_name": "Doctors",
+      "description": "Search doctors by city and specialty",
+      "url": "/search",
+      "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Patient Dashboard",
+      "short_name": "Dashboard",
+      "description": "View your appointments",
+      "url": "/patient/dashboard",
+      "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

@@ -241,6 +241,14 @@
               </div>
 
               <div class="nav-profile-dd-footer">
+                <button type="button" class="nav-profile-dd-link pwa-install-trigger" hidden style="width: 100%; border: none; background: none; cursor: pointer; font-family: inherit;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>Install App</span>
+                </button>
                 <a href="{{ url_for('auth.logout') }}" class="nav-profile-dd-logout" id="logoutBtn">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
@@ -283,6 +291,14 @@
                   style="width: 100%; justify-content: center;">Sign In</a>
                 <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-sm"
                   style="width: 100%; justify-content: center;">Register</a>
+                <button type="button" class="btn btn-outline btn-sm pwa-install-trigger" hidden style="width: 100%; justify-content: center; gap: 0.4rem;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>Install App</span>
+                </button>
               </div>
             </div>
           </div>
