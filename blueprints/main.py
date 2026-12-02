@@ -175,3 +175,14 @@ def pwa_service_worker():
 @main_bp.route('/offline')
 def pwa_offline():
     return render_template('offline.html')
+
+
+@main_bp.route('/.well-known/assetlinks.json')
+def digital_asset_links():
+    import os
+    well_known_dir = os.path.join(current_app.static_folder, '.well-known')
+    resp = make_response(send_from_directory(well_known_dir, 'assetlinks.json'))
+    resp.headers['Content-Type'] = 'application/json'
+    resp.headers['Access-Control-Allow-Origin'] = '*'
+    resp.headers['Cache-Control'] = 'public, max-age=3600'
+    return resp

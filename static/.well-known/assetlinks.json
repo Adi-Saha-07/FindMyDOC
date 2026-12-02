@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.vercel.findmydoc_lyart.twa",
+      "sha256_cert_fingerprints": [
+        "42:F1:9F:81:E1:3E:2F:10:7F:FA:FF:2C:FF:0B:65:58:56:A4:A9:9B:87:B7:29:FF:5B:09:25:F7:56:A5:1D:B9"
+      ]
+    }
+  }
+]
